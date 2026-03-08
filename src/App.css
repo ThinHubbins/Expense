@@ -1,38 +1,142 @@
-.App {
-  text-align: center;
+.navbar-brand {
+  font-weight: bold;
+  color: #333;
+  text-decoration: none;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0);
+  backdrop-filter: blur(3px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.123);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.137);
+  height: 90px;
+  z-index: 999;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.btn {
+  background-color: #353337 !important;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
 }
 
-.App-header {
-  background-color: #282c34;
+.btn:hover {
+  background-color: #555 !important;
+  color: white !important;
+}
+
+/* Page */
+.home {
+  margin-top: 120px;
   min-height: 100vh;
+  padding: 20px !important;
+}
+
+/* Summary cards row */
+.total-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Shared card base */
+.cards,
+.cards2,
+.cards3 {
+  color: #353337;
+  border: 1px solid #3533372f;
+  border-radius: 15px;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  box-shadow: 10px 7px 2px rgba(0, 0, 0, 0.1);
+  padding: 24px !important;
+
+  /* Responsive flex sizing */
+  flex: 1 1 250px;
+  min-width: 0;
 }
 
-.App-link {
-  color: #61dafb;
+.cards  { border-left: 10px solid #39a70db4; }
+.cards2 { border-left: 10px solid #a70d0db4; }
+.cards3 { border-left: 10px solid #0d9da7b4; }
+
+.total {
+  font-weight: 700;
+  width: 100%;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Chart/transaction boxes */
+.box {
+  margin-top: 40px;
+  width: 100%;
+  min-height: 500px;
+  height: auto;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+}
+
+/* --- Responsive breakpoints --- */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .home {
+    padding: 16px !important;
   }
-  to {
-    transform: rotate(360deg);
+
+  /* Stack chart and transactions vertically */
+  .row.mt-4 > .col-6 {
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
   }
+
+  .box {
+    margin-top: 20px;
+    min-height: 400px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .navbar {
+    height: 60px;
+  }
+
+  .home {
+    margin-top: 60px;
+    padding: 12px !important;
+  }
+
+  .cards,
+  .cards2,
+  .cards3 {
+    flex: 1 1 100%;
+    padding: 20px !important;
+  }
+
+  .btn {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .box {
+    min-height: 350px;
+    border-radius: 12px;
+  }
+}
+@media (max-width: 400px) {
+  .navbar {
+height: 120px;
+  }
+  .home{
+    margin-top: 130px;
+  }
+
 }
